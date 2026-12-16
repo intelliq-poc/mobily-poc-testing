@@ -1,0 +1,13 @@
+{
+  "_about": "Test values the approved test cases supply, one key each. Edit a value here, or override it for one run with the environment variable TEST_DATA_<KEY> (the key in capitals). A list is a pool: each run picks one value (TEST_DATA_<KEY>_INDEX, else by worker, shifted by TEST_DATA_POOL_OFFSET). Hidden values (passwords, OTPs, card numbers) are never stored here: set them as TEST_DATA_<KEY> (see .env.example). Keys starting with _ are notes and are not read; _sources says which case and step each key comes from. A key whose value is empty (fill_in in _sources) is one the test case did not give: fill it in here or set TEST_DATA_<KEY> before a run - a test stops on it, saying which, until then.",
+  "_sources": {
+    "tc_001_username": {
+      "test_case": "TC-001",
+      "steps": [
+        2
+      ],
+      "field": "Username"
+    }
+  },
+  "tc_001_username": "Username field"
+}
