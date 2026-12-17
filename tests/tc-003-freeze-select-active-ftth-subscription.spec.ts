@@ -10,6 +10,7 @@ import { MyLineLineManagementScreen } from '../pages/MyLineLineManagementScreen'
 import { tapUntil } from '../utils/apps';
 import { expectLabel } from '../utils/intelliqAssertions';
 import { signInWithOtp } from '../utils/signIn';
+// edited in GitHub to test the Intelli-Q review flow
 
 describe('TC-003 Select the active primary Postpaid FTTH subscription for Freeze', () => {
   before(async () => {
