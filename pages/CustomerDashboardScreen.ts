@@ -1,10 +1,7 @@
 import { driver } from '@wdio/globals';
-import { tapUntil } from '../utils/apps';
-
-type Next = Parameters<typeof tapUntil>[1];
 
 export class CustomerDashboardScreen {
-  get greeting() {
+  get halaLabel() {
     return driver.$('android=new UiSelector().text("Hala,")');
   }
 
@@ -14,9 +11,5 @@ export class CustomerDashboardScreen {
 
   get myLineButton() {
     return driver.$("(//*[@content-desc='My Line']/ancestor::*[@clickable='true'])[last()]");
-  }
-
-  async openMyLine(next: Next): Promise<void> {
-    await tapUntil(this.myLineButton, next);
   }
 }

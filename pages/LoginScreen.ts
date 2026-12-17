@@ -13,14 +13,14 @@ export class LoginScreen {
     return driver.$("(//*[@text='LOGIN']/ancestor::*[@clickable='true'])[last()]");
   }
 
-  async enterUsername(username: string): Promise<void> {
+  async enterUsername(value: string): Promise<void> {
     await this.usernameField.waitForDisplayed();
-    await this.usernameField.setValue(username);
+    await this.usernameField.setValue(value);
   }
 
-  async enterPassword(password: string): Promise<void> {
+  async enterPassword(value: string): Promise<void> {
     await this.passwordField.waitForDisplayed();
-    await this.passwordField.setValue(password);
+    await this.passwordField.setValue(value);
   }
 
   async submit(): Promise<void> {

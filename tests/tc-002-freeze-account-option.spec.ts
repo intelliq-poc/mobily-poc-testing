@@ -4,36 +4,36 @@
 //   - [locator] live:android:mobily-app-my-line-line-management
 
 import { expect } from '@wdio/globals';
-import { ReachMobilyAppLoginScreenSetup } from '../pages/setup/ReachMobilyAppLoginScreenSetup';
-import { signInWithOtp } from '../utils/signIn';
-import { scrollIntoView } from '../utils/apps';
-import { expectLabel } from '../utils/intelliqAssertions';
+import { ReachMobilyAppLoginScreen2Setup } from '../pages/setup/ReachMobilyAppLoginScreen2Setup';
 import { CustomerDashboardScreen } from '../pages/CustomerDashboardScreen';
-import { LineManagementScreen } from '../pages/LineManagementScreen';
+import { MyLineLineManagementScreen } from '../pages/MyLineLineManagementScreen';
+import { scrollIntoView, tapUntil } from '../utils/apps';
+import { expectLabel } from '../utils/intelliqAssertions';
+import { signInWithOtp } from '../utils/signIn';
 
 describe('TC-002 Freeze Account option', () => {
+  const dashboard = new CustomerDashboardScreen();
+  const lineManagement = new MyLineLineManagementScreen();
+
   before(async () => {
-    await new ReachMobilyAppLoginScreenSetup().prepare();
+    await new ReachMobilyAppLoginScreen2Setup().prepare();
     await signInWithOtp();
   });
 
   it('TC-002 Eligible Postpaid FTTH subscription shows an enabled "Freeze Account" option', async () => {
-    const dashboard = new CustomerDashboardScreen();
-    const lineManagement = new LineManagementScreen();
-
     // step 1
-    await dashboard.openMyLine(lineManagement.myRequestsButton);
-    await expect(lineManagement.title).toBeDisplayed();
-    await expect(lineManagement.title).toHaveText('Line Management');
+    await tapUntil(dashboard.myLineButton, lineManagement.lineManagementLabel);
+    await expect(lineManagement.lineManagementLabel).toBeDisplayed();
+    await expect(lineManagement.lineManagementLabel).toHaveText('Line Management');
     await expectLabel(lineManagement.myRequestsButton, 'My Requests');
-    await scrollIntoView(lineManagement.freezeAccountButton);
     await expectLabel(lineManagement.freezeAccountButton, 'Freeze Account');
 
+    // Not verified: No captured element was matched to 'enabled ('.
     // step 2
     await expectLabel(lineManagement.freezeAccountButton, 'Freeze Account');
     await expect(lineManagement.freezeAccountButton).toBeEnabled();
     await scrollIntoView(lineManagement.statusLabel);
     await expect(lineManagement.statusLabel).toBeDisplayed();
-    await expect(lineManagement.activeStatus).toHaveText('Active');
+    await expect(lineManagement.activeLabel).toHaveText('Active');
   });
 });
