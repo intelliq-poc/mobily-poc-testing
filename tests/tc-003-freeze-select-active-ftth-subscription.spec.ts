@@ -1,7 +1,4 @@
 // Test case: XQlfO2j32dHkcdmRBnA_W - Customer selects the active primary Postpaid FTTH subscription for Freeze
-// Generated using:
-//   - [locator] live:android:mobily-app-customer-dashboard
-//   - [locator] live:android:mobily-app-my-line-line-management
 
 import { expect } from '@wdio/globals';
 import { ReachMobilyAppLoginScreenSetup } from '../pages/setup/ReachMobilyAppLoginScreenSetup';
