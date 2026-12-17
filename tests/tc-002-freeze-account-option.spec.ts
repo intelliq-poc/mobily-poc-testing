@@ -10,6 +10,7 @@ import { MyLineLineManagementScreen } from '../pages/MyLineLineManagementScreen'
 import { scrollIntoView, tapUntil } from '../utils/apps';
 import { expectLabel } from '../utils/intelliqAssertions';
 import { signInWithOtp } from '../utils/signIn';
+// edited in GitHub to test the Review check button
 
 describe('TC-002 Freeze Account option', () => {
   const dashboard = new CustomerDashboardScreen();
