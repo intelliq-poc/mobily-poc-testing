@@ -1,5 +1,5 @@
 import { fetchOtp } from './otp';
-import { appId, closeKeyboard, mobile, tapRepeatedly, tapUntil, waitForAppStart } from './apps';
+import { appId, closeKeyboard, mobile, tapRepeatedly, tapUntil, waitForAppStart } from './apps ';
 
 // Locators captured from the Mobily Android app (com.mobily.activity), Pre-Prod 5.7.
 const ANDROID = {
